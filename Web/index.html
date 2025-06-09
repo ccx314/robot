@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>先锋mini机械臂 - 项目展示</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="images/logo.png" alt="先锋mini机械臂" class="logo-img">
+            </div>
+            <ul class="nav-links">
+                <li><a href="#project"><i class="fas fa-project-diagram"></i> 项目介绍</a></li>
+                <li><a href="#demo"><i class="fas fa-video"></i> 演示视频</a></li>
+                <li><a href="#team"><i class="fas fa-users"></i> 团队介绍</a></li>
+                <li><a href="#process"><i class="fas fa-tasks"></i> 课程过程</a></li>
+                <li><a href="#summary"><i class="fas fa-chart-line"></i> 总结思考</a></li>
+            </ul>
+            <div class="nav-git">
+                <a href="https://gitee.com/Blaine-Li/robotic_arm" target="_blank" class="git-btn">
+                    <i class="fab fa-gitee"></i> Git仓库
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- 头部区域 -->
+        <header id="top">
+            <h1>先锋mini机械臂</h1>
+            <p class="subtitle">从代码到实物 | 期末创新项目</p>
+            <div class="hero-image">
+                <div class="robot-arm">
+                    <div class="base"></div>
+                    <div class="segment1"></div>
+                    <div class="segment2"></div>
+                    <div class="segment3"></div>
+                    <div class="gripper"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 项目介绍 -->
+        <div class="section" id="project">
+            <div class="section-header" onclick="toggleSection('project')">
+                <h2><i class="fas fa-project-diagram"></i> 项目介绍</h2>
+                <button class="toggle-btn">+</button>
+            </div>
+            <div id="project-content" class="section-content hidden">
+                <div class="project-columns">
+                    <div class="column">
+                        <div class="project-card">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>项目背景</h3>
+                            <p>这是一个基于ESP32S3的4自由度机械臂控制系统项目。该项目包含完整的硬件设计文件和软件控制代码，可实现精确的机械臂控制和演示功能。</p>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="project-card">
+                            <i class="fas fa-bullseye"></i>
+                            <h3>项目目标</h3>
+                            <p>设计并实现一个四轴可控机械臂，实现平滑的多关节运动、精确的夹爪控制，并开发两种控制模式（手动控制和自动演示）。</p>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="project-card">
+                            <i class="fas fa-microchip"></i>
+                            <h3>技术栈</h3>
+                            <p>
+                                硬件：ESP32S3主控、PCA9685舵机驱动板、金属齿轮舵机<br>
+                                软件：Arduino框架、Adafruit_PWMServoDriver库<br>
+                                通信协议：I2C
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-features">
+                    <h3><i class="fas fa-star"></i> 主要特性</h3>
+                    <ul>
+                        <li>工作半径：150mm</li>
+                        <li>重复定位精度：±5mm</li>
+                        <li>最大负载：500g</li>
+                        <li>控制接口：I2C通信（Adafruit PWM舵机驱动板）</li>
+                        <li>舵机通道分配：
+                            <ul>
+                                <li>基座旋转：通道0</li>
+                                <li>肩部关节：通道1</li>
+                                <li>肘部关节：通道2</li>
+                                <li>腕部关节：通道3</li>
+                                <li>夹爪开合：通道4</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="project-link">
+                    <a href="https://gitee.com/Blaine-Li/robotic_arm" target="_blank">
+                        <i class="fab fa-gitee"></i> https://gitee.com/Blaine-Li/robotic_arm
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 演示视频 -->
+        <div class="section" id="demo">
+            <div class="section-header" onclick="toggleSection('demo')">
+                <h2><i class="fas fa-video"></i> 演示视频</h2>
+                <button class="toggle-btn">+</button>
+            </div>
+            <div id="demo-content" class="section-content hidden">
+                <div class="video-container">
+                    <iframe src="https://player.bilibili.com/player.html?bvid=BV1yD421T7Z6&page=1&autoplay=false" 
+                            allowfullscreen="true">
+                    </iframe>
+                </div>
+                <div class="video-description">
+                    <h3>视频内容说明</h3>
+                    <p>本视频展示了先锋mini机械臂的核心功能：</p>
+                    <ol>
+                        <li>预设运动序列：机械臂在两个预设位置间循环运动</li>
+                        <li>平滑插值运动：通过120步渐进实现平滑动作</li>
+                        <li>可调节运动速度和停留时间</li>
+                        <li>手动控制模式：通过电位器实时控制各关节运动</li>
+                        <li>夹爪的开合控制演示</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- 团队介绍 -->
+        <div class="section" id="team">
+            <div class="section-header" onclick="toggleSection('team')">
+                <h2><i class="fas fa-users"></i> 团队介绍</h2>
+                <button class="toggle-btn">+</button>
+            </div>
+            <div id="team-content" class="section-content hidden">
+                <div class="team-container">
+                    <div class="team-member">
+                        <div class="member-img">
+                            <div class="avatar">谢</div>
+                        </div>
+                        <div class="member-info">
+                            <h3>谢栩珲</h3>
+                            <p>2022110214</p>
+                            <p>机械设计组装</p>
+                        </div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-img">
+                            <div class="avatar">金</div>
+                        </div>
+                        <div class="member-info">
+                            <h3>金珂玮</h3>
+                            <p>2022112353</p>
+                            <p>演示视频录制</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-img">
+                            <div class="avatar">杜</div>
+                        </div>
+                        <div class="member-info">
+                            <h3>杜　杭</h3>
+                            <p>2022112367</p>
+                            <p>先期论证设计</p>
+                        </div>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-img">
+                            <div class="avatar">李</div>
+                        </div>
+                        <div class="member-info">
+                            <h3>李羿希</h3>
+                            <p>2022112368</p>
+                            <p>机械设计组装</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-img">
+                            <div class="avatar">吕</div>
+                        </div>
+                        <div class="member-info">
+                            <h3>吕昊阳</h3>
+                            <p>2023112584</p>
+                            <p>文档网站编写</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 课程过程 -->
+        <div class="section" id="process">
+            <div class="section-header" onclick="toggleSection('process')">
+                <h2><i class="fas fa-tasks"></i> 课程过程</h2>
+                <button class="toggle-btn">+</button>
+            </div>
+            <div id="process-content" class="section-content hidden">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-print"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>第一阶段：3D打印技术学习</h3>
+                            <p>系统学习3D建模与打印技术，掌握从设计到成品的全流程</p>
+                            <div class="timeline-milestones">
+                                <span><i class="fas fa-check-circle"></i> 3D建模软件操作</span>
+                                <span><i class="fas fa-check-circle"></i> 切片软件使用</span>
+                                <span><i class="fas fa-check-circle"></i> 打印参数调整</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>第二阶段：硬件开发基础</h3>
+                            <p>学习电路板焊接与ESP32开发板编程，掌握嵌入式系统开发</p>
+                            <div class="timeline-milestones">
+                                <span><i class="fas fa-check-circle"></i> 电路焊接技术</span>
+                                <span><i class="fas fa-check-circle"></i> ESP32编程基础</span>
+                                <span><i class="fas fa-check-circle"></i> 传感器与执行器控制</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>第三阶段：中期项目实践</h3>
+                            <p>应用所学3D打印和硬件开发技术完成中期实践项目</p>
+                            <div class="timeline-milestones">
+                                <span><i class="fas fa-check-circle"></i> 小型机电系统设计</span>
+                                <span><i class="fas fa-check-circle"></i> 系统集成调试</span>
+                                <span><i class="fas fa-check-circle"></i> 功能演示与优化</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>第四阶段：激光雕刻技术</h3>
+                            <p>学习激光雕刻机的原理、操作和安全规范</p>
+                            <div class="timeline-milestones">
+                                <span><i class="fas fa-check-circle"></i> 雕刻软件使用</span>
+                                <span><i class="fas fa-check-circle"></i> 材料选择与处理</span>
+                                <span><i class="fas fa-check-circle"></i> 精密加工技巧</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>第五阶段：期末综合项目</h3>
+                            <p>整合课程所学技术，完成先锋mini机械臂项目</p>
+                            <div class="timeline-milestones">
+                                <span><i class="fas fa-check-circle"></i> 机械结构设计</span>
+                                <span><i class="fas fa-check-circle"></i> 电子控制系统开发</span>
+                                <span><i class="fas fa-check-circle"></i> 系统集成与调试</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 总结思考 -->
+        <div class="section" id="summary">
+            <div class="section-header" onclick="toggleSection('summary')">
+                <h2><i class="fas fa-chart-line"></i> 总结思考</h2>
+                <button class="toggle-btn">+</button>
+            </div>
+            <div id="summary-content" class="section-content hidden">
+                <div class="summary-container">
+                    <div class="summary-card">
+                        <h3><i class="fas fa-graduation-cap"></i> 项目收获</h3>
+                        <ul>
+                            <li>掌握了机械臂运动学建模与轨迹规划的核心算法</li>
+                            <li>深入理解了嵌入式系统开发与硬件控制</li>
+                            <li>提高了复杂机电系统的设计、开发和调试能力</li>
+                            <li>培养了跨学科团队协作与项目管理能力</li>
+                            <li>增强了解决实际工程问题的能力</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <h3><i class="fas fa-exclamation-triangle"></i> 遇到的挑战</h3>
+                        <ul>
+                            <li><strong>机械精度不足：</strong>3D打印件存在变形问题</li>
+                            <li><strong>电机控制抖动：</strong>步进电机在低速运行时出现振动</li>
+                            <li><strong>多系统集成：</strong>硬件控制与软件协同困难</li>
+                            <li><strong>运动学求解：</strong>多解情况下的最优解选择</li>
+                            <li><strong>电源管理：</strong>舵机供电稳定性问题</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <h3><i class="fas fa-arrow-up"></i> 改进方向</h3>
+                        <ul>
+                            <li>采用碳纤维材料提升结构刚度</li>
+                            <li>增加编码器实现闭环控制</li>
+                            <li>优化运动控制算法减少抖动</li>
+                            <li>开发手机App控制功能</li>
+                            <li>增加力反馈和碰撞检测功能</li>
+                            <li>开发示教编程界面</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <p>先锋mini机械臂 © 2025 | 从代码到实物期末创新项目</p>
+            <div class="footer-links">
+                <a href="https://gitee.com/Blaine-Li/robotic_arm" target="_blank"><i class="fab fa-gitee"></i> Gitee仓库</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 切换内容显示
+        function toggleSection(sectionId) {
+            const content = document.getElementById(`${sectionId}-content`);
+            const btn = content.previousElementSibling.querySelector('.toggle-btn');
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                btn.textContent = '-';
+            } else {
+                content.classList.add('hidden');
+                btn.textContent = '+';
+            }
+        }
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
